@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gielinor — The Living World</title>
+<meta name="description" content="Explore the geography of Gielinor in an interactive Old School RuneScape world atlas. Browse authentic map tiles, regions and coordinates.">
+<link rel="canonical" href="https://osrs-world.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gielinor — The Living World">
+<meta property="og:title" content="Gielinor — The Living World">
+<meta property="og:description" content="Explore Gielinor in an interactive world atlas, with authentic OSRS map imagery, regions and tile coordinates. Open the atlas: https://osrs-world.pages.dev/ · GitHub: https://github.com/Chimthuwu/OSRS---Gielinor-Living-World">
+<meta property="og:url" content="https://osrs-world.pages.dev/">
+<meta property="og:image" content="https://osrs-world.pages.dev/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Screenshot of Gielinor — The Living World interactive OSRS world atlas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gielinor — The Living World">
+<meta name="twitter:description" content="Explore Gielinor in an interactive OSRS world atlas. GitHub: https://github.com/Chimthuwu/OSRS---Gielinor-Living-World">
+<meta name="twitter:image" content="https://osrs-world.pages.dev/og-preview.png">
 <link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://tiles.collisionlab.world">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
@@ -55,8 +70,10 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
     const tileUrl=(coords)=>{
       // explv-tms-v1 is a compact world matrix, not a 2^z square XYZ matrix.
       // Convert Leaflet's north-origin row into the publisher's south-origin row.
-      const rows=Math.ceil(178/Math.pow(2,8-coords.z));
-      const southRow=rows-coords.y-1;
+      // CRS.Simple has a north-up world Y axis, so Leaflet's tile coords.y is negative.
+      // Convert its negative row directly to the compact TMS south-origin row.
+      // At zoom 8 the northmost row is -178 => TMS 177; the southmost is -1 => TMS 0.
+      const southRow=-coords.y-1;
       return `${BASE}/${STYLE}/${VERSION}/${prefix}${coords.z}/${coords.x}/${southRow}.png`;
     };
     tileLayer=L.tileLayer('',{minZoom:3,maxZoom:8,maxNativeZoom:8,noWrap:true,bounds:WORLD_BOUNDS,keepBuffer:3,updateWhenZooming:false,attribution:'Map imagery © Jagex Ltd. · Tile pipeline: <a href="https://github.com/collisionlab/osrs-tiles" target="_blank" rel="noreferrer">collisionlab/osrs-tiles</a>'});
