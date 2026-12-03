@@ -1,6 +1,6 @@
 # Gielinor: The Living World
 
-Unofficial OSRS geographical explorer. v0.2 strengthens the accurate 2D world foundation before adding cache-derived 3D terrain.
+Unofficial OSRS geographical explorer. The current build establishes the accurate 2D world foundation before adding cache-derived 3D terrain.
 
 ## Run
 
@@ -16,12 +16,12 @@ npm test
 
 ## Current implementation
 
-- Pinned `explv-tms-v1` tile layout and cache version `2740-07d92fc06f50`.
+- Pinned `explv-tms-v1` compact tile layout and cache version `2740-07d92fc06f50`.
 - Four plane selector.
 - Full-world map pan/zoom.
 - Coordinate inspection and map-square grid.
 - Search by indexed settlement name or exact `x, y[, plane]`.
-- 22 curated settlement/landmark pins with published tile coordinates.
+- Curated settlement/landmark pins with published tile coordinates.
 - Coordinate adapter and unit tests separated from the UI.
 
 ## Important limitations
