@@ -59,8 +59,8 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
   // Immutable published tile version documented by the tile publisher. Replace only after validating a newer manifest.
   const VERSION='2740-07d92fc06f50';
   const STYLE='standard';
-  const WORLD_BOUNDS=L.latLngBounds([0,0],[178,51]);
-  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([89,25.5],3.1);
+  const WORLD_BOUNDS=L.latLngBounds([0,0],[34,48]);
+  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([17,24],3.1);
   map.setMaxBounds(WORLD_BOUNDS.pad(.08));
   let tileLayer,gridLayer=null,inspect=true;
   const status=document.getElementById('tileStatus');
@@ -90,7 +90,7 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
   // Coordinate adapter for the pinned explv-tms-v1 tile layout.
   // At zoom 8, tile (c,r) represents map square (15+c,19+r).
   // The corresponding world-tile origin is (960,1216).
-  const WORLD_ORIGIN={x:960,y:1216};
+  const WORLD_ORIGIN={x:960,y:2048};
   const worldTileToLatLng=({x,y})=>[(y-WORLD_ORIGIN.y)/64,(x-WORLD_ORIGIN.x)/64];
   const latLngToWorldTile=({lat,lng})=>({x:Math.floor(WORLD_ORIGIN.x+lng*64),y:Math.floor(WORLD_ORIGIN.y+lat*64)});
   const mapSquareFor=({x,y})=>({regionX:x>>6,regionY:y>>6,id:((x>>6)<<8)|(y>>6)});
