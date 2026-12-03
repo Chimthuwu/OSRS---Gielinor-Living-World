@@ -135,13 +135,27 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
   let selected='world';
   const markers=L.layerGroup().addTo(map); let labelsVisible=false;
   function markerStyle(active=false){return {radius:active?7:5,color:active?'#fff0c7':'#e2c58d',weight:2,fillColor:active?'#d7a94e':'#b58a43',fillOpacity:.95};}
-  function renderMarkers(){markers.clearLayers();Object.entries(places).forEach(([id,p])=>{const m=L.circleMarker(worldTileToLatLng(p),markerStyle(id===selected));m.bindTooltip(p.name,{direction:'top',offset:[0,-5],permanent:labelsVisible,className:'place-label'});m.on('click',()=>showPlace(id));m.addTo(markers);});}
+  function renderMarkers(){
+    markers.clearLayers();
+    const regionFilter={misthalin:'MISTHALIN',asgarnia:'ASGARNIA',kandarin:'KANDARIN',morytania:'MORYTANIA',fremennik:'FREMENNIK',desert:'DESERT'};
+    const filter=regionFilter[selected];
+    Object.entries(places).forEach(([id,p])=>{
+      if(filter&&!p.kind.includes(filter))return;
+      const m=L.circleMarker(worldTileToLatLng(p),markerStyle(id===selected));
+      m.bindTooltip(p.name,{direction:'top',offset:[0,-5],permanent:labelsVisible,className:'place-label'});
+      m.on('click',()=>showPlace(id));m.addTo(markers);
+    });
+  }
   function showPlace(id){
     const p=id==='world'?world:regions[id]||places[id];if(!p)return;
     selected=id;const center=focusPoint(p);map.flyTo(center,p.zoom||7.1,{duration:1.0});
     document.getElementById('crumbRegion').textContent=p.name.toUpperCase();
     document.querySelectorAll('.region').forEach(b=>b.classList.toggle('active',b.dataset.place===id));
-    if(p.x!==undefined){const sq=mapSquareFor(p);document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="statgrid"><div class="stat"><b>${p.x}</b><small>WORLD X</small></div><div class="stat"><b>${p.y}</b><small>WORLD Y</small></div><div class="stat"><b>${sq.regionX}, ${sq.regionY}</b><small>MAP SQUARE</small></div><div class="stat"><b>${sq.id}</b><small>REGION ID</small></div></div><div class="subtle">Published location coordinate. Exact tile position; building footprints and nearby objects are not yet indexed.</div><button class="action" id="copyCoord">Copy tile coordinates</button>`;document.getElementById('copyCoord').onclick=()=>navigator.clipboard?.writeText(`${p.x}, ${p.y}, 0`);}
+    if(regions[id]){
+      const memberCount=Object.values(places).filter(place=>place.kind.includes(({misthalin:'MISTHALIN',asgarnia:'ASGARNIA',kandarin:'KANDARIN',morytania:'MORYTANIA',fremennik:'FREMENNIK',desert:'DESERT'})[id])).length;
+      document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="statgrid"><div class="stat"><b>${memberCount}</b><small>INDEXED LOCATIONS</small></div><div class="stat"><b>${p.zoom.toFixed(1)}</b><small>REGION VIEW ZOOM</small></div></div><div class="subtle">Region focus is an atlas navigation aid, not an authoritative boundary polygon. Named settlements are shown from the curated coordinate index.</div><button class="action" id="showAllPlaces">Show all indexed places</button>`;
+      document.getElementById('showAllPlaces').onclick=()=>{selected='world';renderMarkers();document.querySelectorAll('.region').forEach(b=>b.classList.toggle('active',b.dataset.place==='world'));};
+    } else if(p.x!==undefined){const sq=mapSquareFor(p);document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="statgrid"><div class="stat"><b>${p.x}</b><small>WORLD X</small></div><div class="stat"><b>${p.y}</b><small>WORLD Y</small></div><div class="stat"><b>${sq.regionX}, ${sq.regionY}</b><small>MAP SQUARE</small></div><div class="stat"><b>${sq.id}</b><small>REGION ID</small></div></div><div class="subtle">Published location coordinate. Exact tile position; building footprints and nearby objects are not yet indexed.</div><button class="action" id="copyCoord">Copy tile coordinates</button>`;document.getElementById('copyCoord').onclick=()=>navigator.clipboard?.writeText(`${p.x}, ${p.y}, 0`);}
     else document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="subtle">Choose a named location or enter a world tile coordinate to navigate precisely.</div>`;
     renderMarkers();
   }
