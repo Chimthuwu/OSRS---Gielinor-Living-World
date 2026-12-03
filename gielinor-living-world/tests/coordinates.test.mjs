@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { worldTileToLeaflet, leafletToWorldTile, worldTileToMapSquare, worldTileToZoom8Tile, isInsidePublishedExtent } from '../src/coordinates/explv-tms-v1.mjs';
+import { worldTileToLeaflet, leafletToWorldTile, worldTileToMapSquare, worldTileToZoom8Tile, isInsidePublishedExtent, leafletTileYToCompactTmsRow } from '../src/coordinates/explv-tms-v1.mjs';
 
 test('known coordinates round-trip through Leaflet CRS.Simple', () => {
   for (const point of [{x:3222,y:3218},{x:3212,y:3423},{x:3164,y:3487},{x:2965,y:3380}]) {
@@ -18,4 +18,13 @@ test('map square and zoom-8 tile transforms agree with pinned layout', () => {
 test('published world extent includes OSRS settlement examples', () => {
   for (const point of [{x:3222,y:3218},{x:3212,y:3423},{x:3685,y:3477}]) assert.equal(isInsidePublishedExtent(point), true);
   assert.equal(isInsidePublishedExtent({x:100,y:100}), false);
+});
+
+
+test('CRS.Simple negative Leaflet rows map to compact south-origin TMS rows', () => {
+  // Lumbridge (3222, 3218) is in map square (50, 50), hence zoom-8 tile (35, 31).
+  // CRS.Simple gives the north-origin Leaflet tile row -32 at this point.
+  assert.equal(leafletTileYToCompactTmsRow(-32), 31);
+  assert.equal(leafletTileYToCompactTmsRow(-1), 0);
+  assert.equal(leafletTileYToCompactTmsRow(-178), 177);
 });
