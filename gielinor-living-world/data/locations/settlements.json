@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "source": "OSRSMap notable locations index",
+  "sourceUrl": "https://osrsmap.com/",
+  "retrieved": "2026-12-03",
+  "coordinateSystem": "OSRS world tiles (x east, y north), plane 0",
+  "confidence": "published-coordinate; verify against pinned cache before production",
+  "locations": [
+    {"id":"grand-exchange","name":"Grand Exchange","kind":"market","x":3164,"y":3487,"region":"Misthalin"},
+    {"id":"varrock","name":"Varrock","kind":"city","x":3212,"y":3423,"region":"Misthalin"},
+    {"id":"lumbridge","name":"Lumbridge","kind":"settlement","x":3222,"y":3218,"region":"Misthalin"},
+    {"id":"falador","name":"Falador","kind":"city","x":2965,"y":3380,"region":"Asgarnia"},
+    {"id":"draynor-village","name":"Draynor Village","kind":"settlement","x":3093,"y":3244,"region":"Misthalin"},
+    {"id":"al-kharid","name":"Al Kharid","kind":"city","x":3293,"y":3174,"region":"Kharidian Desert"},
+    {"id":"edgeville","name":"Edgeville","kind":"settlement","x":3087,"y":3496,"region":"Misthalin"},
+    {"id":"barbarian-village","name":"Barbarian Village","kind":"settlement","x":3082,"y":3420,"region":"Asgarnia"},
+    {"id":"port-sarim","name":"Port Sarim","kind":"port","x":3045,"y":3235,"region":"Asgarnia"},
+    {"id":"rimmington","name":"Rimmington","kind":"settlement","x":2957,"y":3213,"region":"Asgarnia"},
+    {"id":"taverley","name":"Taverley","kind":"settlement","x":2895,"y":3443,"region":"Asgarnia"},
+    {"id":"burthorpe","name":"Burthorpe","kind":"town","x":2899,"y":3545,"region":"Asgarnia"},
+    {"id":"catherby","name":"Catherby","kind":"coastal-town","x":2810,"y":3433,"region":"Kandarin"},
+    {"id":"seers-village","name":"Seers' Village","kind":"village","x":2725,"y":3479,"region":"Kandarin"},
+    {"id":"camelot","name":"Camelot","kind":"castle","x":2757,"y":3477,"region":"Kandarin"},
+    {"id":"east-ardougne","name":"East Ardougne","kind":"city","x":2662,"y":3305,"region":"Kandarin"},
+    {"id":"west-ardougne","name":"West Ardougne","kind":"city","x":2500,"y":3290,"region":"Kandarin"},
+    {"id":"yanille","name":"Yanille","kind":"town","x":2605,"y":3096,"region":"Kandarin"},
+    {"id":"rellekka","name":"Rellekka","kind":"city","x":2658,"y":3677,"region":"Fremennik"},
+    {"id":"canifis","name":"Canifis","kind":"town","x":3494,"y":3488,"region":"Morytania"},
+    {"id":"port-phasmatys","name":"Port Phasmatys","kind":"port","x":3685,"y":3477,"region":"Morytania"},
+    {"id":"nardah","name":"Nardah","kind":"town","x":3427,"y":2914,"region":"Kharidian Desert"}
+  ]
+}

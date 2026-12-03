@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gielinor — The Living World</title>
+<link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://tiles.collisionlab.world">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--bg:#0d1112;--panel:#141b1c;--panel2:#1a2323;--line:#2a3835;--text:#e9e3d3;--muted:#9ca89d;--gold:#c6a66a;--teal:#78b8a6;--green:#779c76;--danger:#c77c64;--shadow:0 18px 55px #0008}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height:100%;display:grid;grid-template-rows:64px 1fr 28px;background:radial-gradient(ellipse at 50% 0%,#26332c 0,#111918 40%,#0b1011 100%)}
+.topbar{display:flex;align-items:center;gap:22px;padding:0 22px;border-bottom:1px solid var(--line);background:#0d1414eF;z-index:500;box-shadow:0 6px 24px #0004}.brand{display:flex;align-items:center;gap:12px;min-width:245px}.sigil{width:34px;height:34px;border:1px solid #9f895b;border-radius:9px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:21px;box-shadow:inset 0 0 18px #c6a66a18}.brand strong{font:600 18px Georgia,serif;letter-spacing:.13em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.19em;margin-top:1px}.crumb{color:#b5bcae;font:13px Georgia,serif;letter-spacing:.04em}.top-spacer{flex:1}.search{position:relative;width:min(340px,30vw)}.search input{width:100%;background:#17201f;border:1px solid #33413b;border-radius:8px;padding:10px 12px 10px 36px;color:var(--text);outline:none}.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c6a66a18}.search:before{content:'⌕';position:absolute;left:12px;top:4px;color:var(--gold);font-size:23px}.topbtn,.toolbtn{border:1px solid var(--line);background:#17201f;border-radius:8px;padding:9px 12px;color:#d8d3c5}.topbtn:hover,.toolbtn:hover{border-color:#9a8358;background:#202b28}.topbtn.active,.toolbtn.active{border-color:var(--gold);color:#f0d69d;background:#3a3020}
+.main{min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:0}.sidebar{background:linear-gradient(180deg,#151d1cF2,#111817F2);border-right:1px solid var(--line);padding:18px 15px;overflow:auto;z-index:400}.rightbar{border-left:1px solid var(--line);border-right:0}.section-label{font-size:10px;letter-spacing:.18em;color:#87978b;font-weight:700;margin:3px 0 12px}.world-title{font:22px Georgia,serif;color:#e8d7ad;margin:0 0 3px}.subtle{color:var(--muted);font-size:12px}.region-list{display:grid;gap:6px;margin:15px 0 23px}.region{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:10px 11px;color:#d8d8ca}.region:hover{background:#202a26;border-color:#34423a}.region.active{background:#2a3026;border-color:#8b774e;color:#f0d9a6}.region span:last-child{font-size:10px;color:#819086}.control-block{border-top:1px solid var(--line);padding:17px 0}.control-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0;color:#d6d9cd;font-size:12px}.switch{appearance:none;width:34px;height:19px;border-radius:20px;background:#35413b;position:relative;cursor:pointer;transition:.2s}.switch:before{content:'';position:absolute;width:13px;height:13px;top:3px;left:3px;border-radius:50%;background:#b8c0b4;transition:.2s}.switch:checked{background:#6d8f75}.switch:checked:before{left:18px;background:#f4e7c6}.select{width:100%;background:#1a2422;border:1px solid #34423a;border-radius:7px;color:var(--text);padding:9px;margin-top:6px}.mapwrap{position:relative;min-width:0;min-height:0;background:#111b1a;overflow:hidden}.mapwrap:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px #07100e99;z-index:350}.map{position:absolute;inset:0;background:#16201e}.leaflet-container{background:#16201e;font-family:inherit}.leaflet-control-zoom a{background:#17211f!important;color:#e7dfc9!important;border-color:#35443d!important}.leaflet-control-attribution{background:#111a18d9!important;color:#9eaa9e!important;font-size:9px!important}.leaflet-control-attribution a{color:#c6a66a!important}.map-hud{position:absolute;z-index:450;pointer-events:none;left:18px;top:18px;display:flex;flex-direction:column;gap:7px}.hud-chip{background:#111a18dd;border:1px solid #455248;border-radius:7px;padding:7px 10px;box-shadow:var(--shadow);font-size:11px;color:#d9d5c8;backdrop-filter:blur(8px)}.hud-chip b{color:#e6c98e;font-weight:600}.map-tools{position:absolute;z-index:450;right:18px;top:18px;display:flex;gap:7px}.toolbtn{pointer-events:auto;box-shadow:var(--shadow);font-size:11px}.coordbar{position:absolute;z-index:450;left:18px;bottom:18px;background:#101816e8;border:1px solid #3b4a41;border-radius:8px;padding:9px 12px;box-shadow:var(--shadow);font:11px ui-monospace,monospace;color:#b8c4b7;pointer-events:none}.coordbar strong{color:#e2c58d}.north{position:absolute;z-index:450;right:24px;bottom:24px;width:44px;height:54px;display:grid;place-items:center;color:#d7c49a;text-shadow:0 2px 8px #000;font:18px Georgia,serif;pointer-events:none}.north:before{content:'▲';font-size:17px;color:var(--gold);position:absolute;top:0}.north span{margin-top:28px;font-size:10px;letter-spacing:.2em}.panel-card{background:#1a2422;border:1px solid #34443c;border-radius:10px;padding:13px;margin:12px 0}.panel-card h3{font:17px Georgia,serif;color:#e6d2a4;margin:0 0 5px}.panel-card p{font-size:12px;color:#aeb9ad;margin:0}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.stat{background:#111a18;border-radius:7px;padding:9px}.stat b{display:block;font:18px Georgia,serif;color:#dfc48e}.stat small{color:#8e9d91;font-size:10px}.location-head{display:flex;align-items:center;gap:9px}.location-icon{width:34px;height:34px;border:1px solid #756344;border-radius:8px;display:grid;place-items:center;color:var(--gold);font-size:17px}.empty{border:1px dashed #405046;border-radius:9px;padding:17px 13px;color:#9ba99c;font-size:12px;text-align:center;margin-top:12px}.action{width:100%;border:1px solid #756344;background:#302a1e;color:#e8d4a7;border-radius:7px;padding:9px;margin-top:12px}.action:hover{background:#423723}.foot{display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-top:1px solid var(--line);background:#0d1413;color:#78877d;font-size:10px;letter-spacing:.04em}.foot a{color:#bda574;text-decoration:none}.statusdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8aaf7e;margin-right:6px;box-shadow:0 0 8px #8aaf7e}.leaflet-marker-icon.custom-pin{background:#c6a66a;border:2px solid #f3e0b4;border-radius:50%;box-shadow:0 0 0 5px #c6a66a33,0 3px 9px #0009}.map-note{position:absolute;z-index:450;bottom:18px;right:75px;max-width:245px;background:#101816e8;border:1px solid #3b4a41;border-radius:8px;padding:9px 11px;color:#9eaa9e;font-size:10px;pointer-events:none}.map-note b{color:#dfc48e}
+@media(max-width:1050px){.main{grid-template-columns:230px minmax(0,1fr)}.rightbar{display:none}.brand{min-width:190px}.crumb{display:none}}@media(max-width:700px){.app{grid-template-rows:58px 1fr 25px}.main{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 12px;gap:10px}.brand{min-width:0}.brand strong{font-size:15px}.brand small{font-size:8px}.search{width:auto;flex:1}.topbtn{display:none}.map-tools{right:10px;top:10px}.map-hud{left:10px;top:10px}.map-note{display:none}}
+</style></head>
+<body><div class="app">
+<header class="topbar"><div class="brand"><div class="sigil">G</div><div><strong>GIELINOR</strong><small>THE LIVING WORLD</small></div></div><div class="crumb">WORLD ATLAS <span style="color:#8c7650">/</span> <span id="crumbRegion">GIELINOR SURFACE</span></div><div class="top-spacer"></div><div class="search"><input id="search" placeholder="Find a place or enter X, Y…" autocomplete="off"></div><button class="topbtn" id="homeBtn">⌖ &nbsp;World view</button></header>
+<main class="main">
+<aside class="sidebar"><div class="section-label">WORLD NAVIGATION</div><h1 class="world-title">The Known World</h1><div class="subtle">Explore the geography of Gielinor</div>
+<div class="region-list" id="regionList">
+<button class="region active" data-place="world"><span>◎ &nbsp;Entire world</span><span>WORLD</span></button>
+<button class="region" data-place="misthalin"><span>✦ &nbsp;Misthalin</span><span>REGION</span></button>
+<button class="region" data-place="lumbridge"><span>⌂ &nbsp;Lumbridge</span><span>SETTLEMENT</span></button>
+<button class="region" data-place="varrock"><span>♜ &nbsp;Varrock</span><span>CAPITAL</span></button>
+<button class="region" data-place="draynor"><span>♧ &nbsp;Draynor Village</span><span>SETTLEMENT</span></button>
+<button class="region" data-place="edgeville"><span>⚑ &nbsp;Edgeville</span><span>SETTLEMENT</span></button>
+<button class="region" data-place="falador"><span>✧ &nbsp;Falador</span><span>ASGARNIA</span></button>
+</div>
+<div class="control-block"><div class="section-label">MAP CONFIGURATION</div><div class="control-row"><label for="plane">World plane</label></div><select class="select" id="plane"><option value="0">Surface · Plane 0</option><option value="1">Upper level · Plane 1</option><option value="2">Upper level · Plane 2</option><option value="3">Upper level · Plane 3</option></select><div class="control-row"><label for="gridToggle">Map-square grid</label><input class="switch" id="gridToggle" type="checkbox"></div><div class="control-row"><label for="coordsToggle">Coordinate inspector</label><input class="switch" id="coordsToggle" type="checkbox" checked></div></div>
+<div class="control-block"><div class="section-label">WORLD DATA LAYERS</div><div class="control-row"><span>Quest locations</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Transportation network</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Resources & skilling</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Dungeon connections</span><span style="color:#7e8c81">PENDING DATA</span></div></div>
+<div class="panel-card"><h3>Field notes</h3><p>Authentic cache-derived map tiles with a curated coordinate index. Named pins use published OSRS tile coordinates; unindexed clicks remain raw tile inspections.</p></div>
+</aside>
+<section class="mapwrap"><div id="map" class="map"></div>
+<div class="map-hud"><div class="hud-chip"><b>GIELINOR</b> &nbsp;·&nbsp; <span id="planeHud">SURFACE / PLANE 0</span></div><div class="hud-chip" id="zoomHud">CARTOGRAPHIC VIEW</div></div>
+<div class="map-tools"><button class="toolbtn" id="resetBtn">↺ &nbsp;Reset view</button><button class="toolbtn" id="inspectBtn">⌖ &nbsp;Inspect tiles</button></div>
+<div class="coordbar" id="coordbar">CURSOR &nbsp; <strong>—</strong> &nbsp; WORLD TILE X / Y</div><div class="north"><span>N</span></div><div class="map-note"><b>AUTHENTIC MAP DATA</b><br>Game-cache-derived tiles · plane-aware · zoomable</div>
+</section>
+<aside class="sidebar rightbar"><div class="section-label">LOCATION INTELLIGENCE</div><div id="locationPanel"><div class="empty">Select a location from the atlas or click the map to inspect its exact tile coordinates.</div></div><div class="control-block"><div class="section-label">WORLD STATUS</div><div class="statgrid"><div class="stat"><b>4</b><small>PLANES</small></div><div class="stat"><b>64×64</b><small>MAP SQUARE</small></div><div class="stat"><b>256px</b><small>NATIVE TILE</small></div><div class="stat"><b>OSRS</b><small>GAME WORLD</small></div></div></div><div class="panel-card"><h3>Next expedition</h3><p>3D terrain, animated water, region metadata and dungeon topology will be added on top of this coordinate-accurate map foundation.</p></div></aside>
+</main><footer class="foot"><span><i class="statusdot"></i><span id="tileStatus">MAP ENGINE INITIALISING</span></span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH JAGEX · <a href="https://oldschool.runescape.wiki/w/World_Map" target="_blank" rel="noreferrer">WORLD MAP REFERENCE ↗</a></span></footer></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(() => {
+  const BASE='https://tiles.collisionlab.world';
+  // Immutable published tile version documented by the tile publisher. Replace only after validating a newer manifest.
+  const VERSION='2740-07d92fc06f50';
+  const STYLE='standard';
+  const WORLD_BOUNDS=L.latLngBounds([0,0],[177,51]);
+  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([31.78,35.34],5.5);
+  map.setMaxBounds(WORLD_BOUNDS.pad(.08));
+  let tileLayer,gridLayer=null,inspect=true;
+  const status=document.getElementById('tileStatus');
+  function addTiles(plane=0){
+    if(tileLayer) map.removeLayer(tileLayer);
+    const prefix=plane===0?'':`p${plane}/`;
+    const url=`${BASE}/${STYLE}/${VERSION}/${prefix}{z}/{x}/{y}.png`;
+    tileLayer=L.tileLayer(url,{minZoom:3,maxZoom:8,maxNativeZoom:8,tms:true,noWrap:true,bounds:WORLD_BOUNDS,keepBuffer:3,updateWhenZooming:false,attribution:'Map imagery © Jagex Ltd. · Tile pipeline: <a href="https://github.com/collisionlab/osrs-tiles" target="_blank" rel="noreferrer">collisionlab/osrs-tiles</a>'});
+    let loaded=0,failed=0;
+    tileLayer.on('tileload',()=>{loaded++;status.textContent=`MAP TILES LOADED · ${loaded} · CACHE ${VERSION}`;});
+    tileLayer.on('tileerror',()=>{failed++;if(loaded===0&&failed>2)status.textContent='TILE SOURCE UNAVAILABLE · CHECK CONNECTION OR VERSION';});
+    tileLayer.addTo(map);
+    document.getElementById('planeHud').textContent=plane===0?'SURFACE / PLANE 0':`PLANE ${plane}`;
+  }
+  addTiles(0);
+  map.fitBounds([[0,0],[177,51]],{padding:[12,12]});
+  map.on('zoomend',()=>document.getElementById('zoomHud').textContent=`CARTOGRAPHIC VIEW · ZOOM ${map.getZoom().toFixed(2)}`);
+  // Coordinate adapter for the pinned explv-tms-v1 tile layout.
+  // At zoom 8, tile (c,r) represents map square (15+c,19+r).
+  // The corresponding world-tile origin is (960,1216).
+  const WORLD_ORIGIN={x:960,y:1216};
+  const worldTileToLatLng=({x,y})=>[(y-WORLD_ORIGIN.y)/64,(x-WORLD_ORIGIN.x)/64];
+  const latLngToWorldTile=({lat,lng})=>({x:Math.floor(WORLD_ORIGIN.x+lng*64),y:Math.floor(WORLD_ORIGIN.y+lat*64)});
+  const mapSquareFor=({x,y})=>({regionX:x>>6,regionY:y>>6,id:((x>>6)<<8)|(y>>6)});
+  const places={
+    ge:{name:'Grand Exchange',kind:'MARKET · VARROCK',x:3164,y:3487,zoom:7.6,desc:'The central trading hub in north-west Varrock.'},
+    varrock:{name:'Varrock',kind:'CITY · MISTHALIN',x:3212,y:3423,zoom:7.1,desc:'A major city in Misthalin, home to Varrock Square and the Grand Exchange.'},
+    lumbridge:{name:'Lumbridge',kind:'SETTLEMENT · MISTHALIN',x:3222,y:3218,zoom:7.2,desc:'The starting town, with its castle, River Lum and nearby swamp.'},
+    falador:{name:'Falador',kind:'CITY · ASGARNIA',x:2965,y:3380,zoom:7.2,desc:'A major Asgarnian city known for the White Knights and Mining Guild.'},
+    draynor:{name:'Draynor Village',kind:'SETTLEMENT · MISTHALIN',x:3093,y:3244,zoom:7.3,desc:'A village between Falador and Lumbridge, near Draynor Manor.'},
+    al_kharid:{name:'Al Kharid',kind:'CITY · KHALITH',x:3293,y:3174,zoom:7.2,desc:'A desert-gate town east of Lumbridge.'},
+    edgeville:{name:'Edgeville',kind:'SETTLEMENT · MISTHALIN',x:3087,y:3496,zoom:7.3,desc:'A settlement on the southern edge of the Wilderness.'},
+    barbarian_village:{name:'Barbarian Village',kind:'SETTLEMENT · ASGARNIA',x:3082,y:3420,zoom:7.3,desc:'A village between Varrock and Falador.'},
+    port_sarim:{name:'Port Sarim',kind:'PORT · ASGARNIA',x:3045,y:3235,zoom:7.2,desc:'A southern port with routes to nearby islands.'},
+    rimmington:{name:'Rimmington',kind:'SETTLEMENT · ASGARNIA',x:2957,y:3213,zoom:7.3,desc:'A village south-west of Falador.'},
+    taverley:{name:'Taverley',kind:'SETTLEMENT · ASGARNIA',x:2895,y:3443,zoom:7.2,desc:'A druidic village and gateway to Taverley Dungeon.'},
+    burthorpe:{name:'Burthorpe',kind:'TOWN · ASGARNIA',x:2899,y:3545,zoom:7.2,desc:'A town beneath White Wolf Mountain.'},
+    catherby:{name:'Catherby',kind:'COASTAL TOWN · KANDARIN',x:2810,y:3433,zoom:7.2,desc:'A coastal town known for fishing.'},
+    seers:{name:"Seers' Village",kind:'VILLAGE · KANDARIN',x:2725,y:3479,zoom:7.2,desc:'A village near Camelot and the Seers’ rooftop agility course.'},
+    camelot:{name:'Camelot',kind:'CASTLE · KANDARIN',x:2757,y:3477,zoom:7.2,desc:'King Arthur’s castle in Kandarin.'},
+    east_ardougne:{name:'East Ardougne',kind:'CITY · KANDARIN',x:2662,y:3305,zoom:7.1,desc:'A large Kandarin city with a market and monastery.'},
+    west_ardougne:{name:'West Ardougne',kind:'CITY · KANDARIN',x:2500,y:3290,zoom:7.1,desc:'The plague-struck western half of Ardougne.'},
+    yanille:{name:'Yanille',kind:'TOWN · KANDARIN',x:2605,y:3096,zoom:7.2,desc:'A southern Kandarin town with a Magic Guild.'},
+    rellekka:{name:'Rellekka',kind:'CITY · FREMENNIK',x:2658,y:3677,zoom:7.2,desc:'The main Fremennik town.'},
+    canifis:{name:'Canifis',kind:'TOWN · MORYTANIA',x:3494,y:3488,zoom:7.2,desc:'A Morytanian town of werewolves.'},
+    port_phasmatys:{name:'Port Phasmatys',kind:'PORT · MORYTANIA',x:3685,y:3477,zoom:7.2,desc:'A ghostly port in eastern Morytania.'},
+    nardah:{name:'Nardah',kind:'TOWN · KHARIDIAN DESERT',x:3427,y:2914,zoom:7.2,desc:'A remote desert town.'}
+  };
+  const world={name:'Gielinor Surface',kind:'WORLD OVERVIEW',center:[88.5,25.5],zoom:3.1,desc:'The complete surface atlas. Explore the world at its full geographical scale.'};
+  const misthalin={name:'Misthalin',kind:'KINGDOM',x:3200,y:3350,zoom:5.9,desc:'The central kingdom containing Lumbridge, Varrock, Draynor Village and surrounding settlements.'};
+  function focusPoint(p){return p.center||worldTileToLatLng(p);}
+  let selected='world';
+  const markers=L.layerGroup().addTo(map);
+  function markerStyle(active=false){return {radius:active?7:5,color:active?'#fff0c7':'#e2c58d',weight:2,fillColor:active?'#d7a94e':'#b58a43',fillOpacity:.95};}
+  function renderMarkers(){markers.clearLayers();Object.entries(places).forEach(([id,p])=>{const m=L.circleMarker(worldTileToLatLng(p),markerStyle(id===selected));m.bindTooltip(p.name,{direction:'top',offset:[0,-5]});m.on('click',()=>showPlace(id));m.addTo(markers);});}
+  function showPlace(id){
+    const p=id==='world'?world:id==='misthalin'?misthalin:places[id];if(!p)return;
+    selected=id;const center=focusPoint(p);map.flyTo(center,p.zoom||7.1,{duration:1.0});
+    document.getElementById('crumbRegion').textContent=p.name.toUpperCase();
+    document.querySelectorAll('.region').forEach(b=>b.classList.toggle('active',b.dataset.place===id));
+    if(p.x!==undefined){const sq=mapSquareFor(p);document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="statgrid"><div class="stat"><b>${p.x}</b><small>WORLD X</small></div><div class="stat"><b>${p.y}</b><small>WORLD Y</small></div><div class="stat"><b>${sq.regionX}, ${sq.regionY}</b><small>MAP SQUARE</small></div><div class="stat"><b>${sq.id}</b><small>REGION ID</small></div></div><div class="subtle">Published location coordinate. Exact tile position; building footprints and nearby objects are not yet indexed.</div><button class="action" id="copyCoord">Copy tile coordinates</button>`;document.getElementById('copyCoord').onclick=()=>navigator.clipboard?.writeText(`${p.x}, ${p.y}, 0`);}
+    else document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="subtle">Choose a named location or enter a world tile coordinate to navigate precisely.</div>`;
+    renderMarkers();
+  }
+  document.querySelectorAll('.region').forEach(b=>b.addEventListener('click',()=>showPlace(b.dataset.place)));
+  document.getElementById('homeBtn').onclick=()=>showPlace('world');document.getElementById('resetBtn').onclick=()=>showPlace('world');
+  document.getElementById('plane').addEventListener('change',e=>addTiles(Number(e.target.value)));
+  document.getElementById('gridToggle').addEventListener('change',e=>{if(e.target.checked){if(!gridLayer){const lines=[];for(let x=0;x<=51;x+=1)lines.push(L.polyline([[0,x],[177,x]],{color:'#d6c18d',weight:.5,opacity:.18,interactive:false}));for(let y=0;y<=177;y+=1)lines.push(L.polyline([[y,0],[y,51]],{color:'#d6c18d',weight:.5,opacity:.18,interactive:false}));gridLayer=L.layerGroup(lines);}gridLayer.addTo(map);}else if(gridLayer)map.removeLayer(gridLayer);});
+  document.getElementById('coordsToggle').addEventListener('change',e=>{inspect=e.target.checked;document.getElementById('coordbar').style.display=inspect?'block':'none';});
+  document.getElementById('inspectBtn').onclick=()=>{inspect=!inspect;document.getElementById('coordsToggle').checked=inspect;document.getElementById('coordbar').style.display=inspect?'block':'none';};
+  function inspectTile(x,y,plane=Number(document.getElementById('plane').value)){
+    const sq=mapSquareFor({x,y});document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">Selected map tile</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">COORDINATE INSPECTION</div></div></div><div class="statgrid"><div class="stat"><b>${x}</b><small>WORLD X</small></div><div class="stat"><b>${y}</b><small>WORLD Y</small></div><div class="stat"><b>${plane}</b><small>PLANE</small></div><div class="stat"><b>${sq.regionX}, ${sq.regionY}</b><small>MAP SQUARE</small></div></div><div class="panel-card"><p>Raw tile inspection. A named object, collision or walkability result is only shown when supported by the validated world dataset.</p></div><button class="action" id="copyCoord">Copy coordinates</button>`;document.getElementById('copyCoord').onclick=()=>navigator.clipboard?.writeText(`${x}, ${y}, ${plane}`);
+  }
+  map.on('mousemove',e=>{if(!inspect)return;const {x,y}=latLngToWorldTile(e.latlng);document.getElementById('coordbar').innerHTML=`CURSOR &nbsp; <strong>${x}, ${y}</strong> &nbsp; WORLD TILE X / Y`;});
+  map.on('click',e=>{const {x,y}=latLngToWorldTile(e.latlng);inspectTile(x,y);});
+  const search=document.getElementById('search');search.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=search.value.trim().toLowerCase();const coord=q.match(/^(\d{3,4})\s*[, ]\s*(\d{3,4})(?:\s*[, ]\s*([0-3]))?$/);if(coord){const x=Number(coord[1]),y=Number(coord[2]),plane=Number(coord[3]||0);if(x>=960&&x<=4031&&y>=2048&&y<=4223){document.getElementById('plane').value=String(plane);addTiles(plane);map.flyTo(worldTileToLatLng({x,y}),8,{duration:1});inspectTile(x,y,plane);search.blur();return;}}
+    const found=Object.entries(places).find(([id,p])=>p.name.toLowerCase()===q||p.name.toLowerCase().includes(q)||id===q);if(found){showPlace(found[0]);search.blur();}else{document.getElementById('locationPanel').innerHTML=`<div class="empty">No indexed location found for “${search.value.replace(/[<>]/g,'')}”. Try a town name or exact tile pair such as 3222, 3218.</div>`;}});
+  renderMarkers();
+  setTimeout(()=>{if(status.textContent==='MAP ENGINE INITIALISING')status.textContent='WAITING FOR MAP TILES · CHECK NETWORK IF BLANK';},4500);
+})();
+</script></body></html>
