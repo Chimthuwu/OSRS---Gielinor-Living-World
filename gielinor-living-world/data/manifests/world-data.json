@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "gielinor-world-data",
+  "tileLayout": "explv-tms-v1",
+  "tileVersion": "2740-07d92fc06f50",
+  "tileSource": "https://tiles.collisionlab.world",
+  "tilePipeline": "https://github.com/collisionlab/osrs-tiles",
+  "cacheProvenance": {
+    "status": "tile-publisher-version-pinned; raw cache extraction not yet integrated",
+    "cacheBuild": "2740",
+    "rawCacheBundled": false,
+    "xteaKeysBundled": false
+  },
+  "datasets": {
+    "locations": "../locations/settlements.json",
+    "regions": "../regions/regions.json",
+    "connections": "../connections/connections.json"
+  },
+  "rules": [
+    "Never present curated navigation anchors as exact boundaries.",
+    "Never infer a dungeon entrance or transport edge from proximity alone.",
+    "Record source, version and confidence for every extracted dataset.",
+    "Do not commit raw game caches, XTEA keys or proprietary game assets."
+  ]
+}
