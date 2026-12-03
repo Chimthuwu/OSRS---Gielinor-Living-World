@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "source": "Project region index",
+  "confidence": "curated-navigation-anchor; not authoritative boundary geometry",
+  "regions": [
+    {"id":"misthalin","name":"Misthalin","kind":"kingdom","focus":{"x":3200,"y":3350,"plane":0},"description":"Central kingdom containing Lumbridge, Varrock and Draynor Village."},
+    {"id":"asgarnia","name":"Asgarnia","kind":"kingdom","focus":{"x":2985,"y":3370,"plane":0},"description":"Western kingdom containing Falador, Port Sarim, Taverley and Burthorpe."},
+    {"id":"kandarin","name":"Kandarin","kind":"kingdom","focus":{"x":2700,"y":3370,"plane":0},"description":"Western kingdom containing Ardougne, Camelot, Catherby and Yanille."},
+    {"id":"morytania","name":"Morytania","kind":"region","focus":{"x":3590,"y":3470,"plane":0},"description":"Eastern region beyond the River Salve."},
+    {"id":"fremennik","name":"Fremennik","kind":"region","focus":{"x":2760,"y":3650,"plane":0},"description":"Northern province of the Fremennik people."},
+    {"id":"desert","name":"Kharidian Desert","kind":"region","focus":{"x":3370,"y":2980,"plane":0},"description":"Southern arid region of Kharidian lands."}
+  ]
+}
