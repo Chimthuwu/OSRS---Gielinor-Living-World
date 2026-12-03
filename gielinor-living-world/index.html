@@ -34,15 +34,18 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
 <aside class="sidebar"><div class="section-label">WORLD NAVIGATION</div><h1 class="world-title">The Known World</h1><div class="subtle">Explore the geography of Gielinor</div>
 <div class="region-list" id="regionList">
 <button class="region active" data-place="world"><span>◎ &nbsp;Entire world</span><span>WORLD</span></button>
-<button class="region" data-place="misthalin"><span>✦ &nbsp;Misthalin</span><span>REGION</span></button>
+<button class="region" data-place="misthalin"><span>✦ &nbsp;Misthalin</span><span>KINGDOM</span></button>
+<button class="region" data-place="asgarnia"><span>♜ &nbsp;Asgarnia</span><span>KINGDOM</span></button>
+<button class="region" data-place="kandarin"><span>♧ &nbsp;Kandarin</span><span>KINGDOM</span></button>
+<button class="region" data-place="morytania"><span>☾ &nbsp;Morytania</span><span>REGION</span></button>
+<button class="region" data-place="fremennik"><span>⚑ &nbsp;Fremennik</span><span>REGION</span></button>
+<button class="region" data-place="desert"><span>◇ &nbsp;Kharidian Desert</span><span>REGION</span></button>
 <button class="region" data-place="lumbridge"><span>⌂ &nbsp;Lumbridge</span><span>SETTLEMENT</span></button>
 <button class="region" data-place="varrock"><span>♜ &nbsp;Varrock</span><span>CAPITAL</span></button>
-<button class="region" data-place="draynor"><span>♧ &nbsp;Draynor Village</span><span>SETTLEMENT</span></button>
-<button class="region" data-place="edgeville"><span>⚑ &nbsp;Edgeville</span><span>SETTLEMENT</span></button>
-<button class="region" data-place="falador"><span>✧ &nbsp;Falador</span><span>ASGARNIA</span></button>
+<button class="region" data-place="falador"><span>✧ &nbsp;Falador</span><span>CITY</span></button>
 </div>
-<div class="control-block"><div class="section-label">MAP CONFIGURATION</div><div class="control-row"><label for="plane">World plane</label></div><select class="select" id="plane"><option value="0">Surface · Plane 0</option><option value="1">Upper level · Plane 1</option><option value="2">Upper level · Plane 2</option><option value="3">Upper level · Plane 3</option></select><div class="control-row"><label for="gridToggle">Map-square grid</label><input class="switch" id="gridToggle" type="checkbox"></div><div class="control-row"><label for="coordsToggle">Coordinate inspector</label><input class="switch" id="coordsToggle" type="checkbox" checked></div></div>
-<div class="control-block"><div class="section-label">WORLD DATA LAYERS</div><div class="control-row"><span>Quest locations</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Transportation network</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Resources & skilling</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Dungeon connections</span><span style="color:#7e8c81">PENDING DATA</span></div></div>
+<div class="control-block"><div class="section-label">MAP CONFIGURATION</div><div class="control-row"><label for="plane">World plane</label></div><select class="select" id="plane"><option value="0">Surface · Plane 0</option><option value="1">Upper level · Plane 1</option><option value="2">Upper level · Plane 2</option><option value="3">Upper level · Plane 3</option></select><div class="control-row"><label for="coordsToggle">Coordinate inspector</label><input class="switch" id="coordsToggle" type="checkbox" checked></div></div>
+<div class="control-block"><div class="section-label">ATLAS OVERLAYS</div><div class="control-row"><label for="placesToggle">Named locations</label><input class="switch" id="placesToggle" type="checkbox" checked></div><div class="control-row"><label for="labelsToggle">Location labels</label><input class="switch" id="labelsToggle" type="checkbox"></div><div class="control-row"><label for="gridToggle">Map-square grid</label><input class="switch" id="gridToggle" type="checkbox"></div><div class="subtle">Quest, transport and resource overlays will appear when verified datasets are integrated.</div></div>
 <div class="panel-card"><h3>Field notes</h3><p>Authentic cache-derived map tiles with a curated coordinate index. Named pins use published OSRS tile coordinates; unindexed clicks remain raw tile inspections.</p></div>
 </aside>
 <section class="mapwrap"><div id="map" class="map"></div>
@@ -120,14 +123,21 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
     nardah:{name:'Nardah',kind:'TOWN · KHARIDIAN DESERT',x:3427,y:2914,zoom:7.2,desc:'A remote desert town.'}
   };
   const world={name:'Gielinor Surface',kind:'WORLD OVERVIEW',center:[88.5,25.5],zoom:3.1,desc:'The complete surface atlas. Explore the world at its full geographical scale.'};
-  const misthalin={name:'Misthalin',kind:'KINGDOM',x:3200,y:3350,zoom:5.9,desc:'The central kingdom containing Lumbridge, Varrock, Draynor Village and surrounding settlements.'};
+  const regions={
+    misthalin:{name:'Misthalin',kind:'KINGDOM · CENTRAL GIELINOR',x:3200,y:3350,zoom:5.9,desc:'The central kingdom of Gielinor. Explore Lumbridge, Varrock, Draynor Village and the River Lum basin.'},
+    asgarnia:{name:'Asgarnia',kind:'KINGDOM · WESTERN GIELINOR',x:2985,y:3370,zoom:5.45,desc:'The western kingdom containing Falador, Port Sarim, Taverley and the lands around White Wolf Mountain.'},
+    kandarin:{name:'Kandarin',kind:'KINGDOM · WESTERN CONTINENT',x:2700,y:3370,zoom:5.0,desc:'A broad western kingdom containing Seers’ Village, Camelot, Ardougne, Catherby and Yanille.'},
+    morytania:{name:'Morytania',kind:'REGION · EASTERN GIELINOR',x:3590,y:3470,zoom:5.1,desc:'The haunted eastern region beyond the River Salve, including Canifis and Port Phasmatys.'},
+    fremennik:{name:'Fremennik Province',kind:'REGION · NORTHERN GIELINOR',x:2760,y:3650,zoom:5.1,desc:'The northern lands of the Fremennik people, with Rellekka and the surrounding coast.'},
+    desert:{name:'Kharidian Desert',kind:'REGION · SOUTHERN GIELINOR',x:3370,y:2980,zoom:5.0,desc:'The arid southern region, stretching beyond Al Kharid toward Nardah and the desert settlements.'}
+  };
   function focusPoint(p){return p.center||worldTileToLatLng(p);}
   let selected='world';
-  const markers=L.layerGroup().addTo(map);
+  const markers=L.layerGroup().addTo(map); let labelsVisible=false;
   function markerStyle(active=false){return {radius:active?7:5,color:active?'#fff0c7':'#e2c58d',weight:2,fillColor:active?'#d7a94e':'#b58a43',fillOpacity:.95};}
-  function renderMarkers(){markers.clearLayers();Object.entries(places).forEach(([id,p])=>{const m=L.circleMarker(worldTileToLatLng(p),markerStyle(id===selected));m.bindTooltip(p.name,{direction:'top',offset:[0,-5]});m.on('click',()=>showPlace(id));m.addTo(markers);});}
+  function renderMarkers(){markers.clearLayers();Object.entries(places).forEach(([id,p])=>{const m=L.circleMarker(worldTileToLatLng(p),markerStyle(id===selected));m.bindTooltip(p.name,{direction:'top',offset:[0,-5],permanent:labelsVisible,className:'place-label'});m.on('click',()=>showPlace(id));m.addTo(markers);});}
   function showPlace(id){
-    const p=id==='world'?world:id==='misthalin'?misthalin:places[id];if(!p)return;
+    const p=id==='world'?world:regions[id]||places[id];if(!p)return;
     selected=id;const center=focusPoint(p);map.flyTo(center,p.zoom||7.1,{duration:1.0});
     document.getElementById('crumbRegion').textContent=p.name.toUpperCase();
     document.querySelectorAll('.region').forEach(b=>b.classList.toggle('active',b.dataset.place===id));
@@ -136,9 +146,11 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
     renderMarkers();
   }
   document.querySelectorAll('.region').forEach(b=>b.addEventListener('click',()=>showPlace(b.dataset.place)));
+  document.getElementById('placesToggle').addEventListener('change',e=>{if(e.target.checked){if(!map.hasLayer(markers))markers.addTo(map);}else map.removeLayer(markers);});
+  document.getElementById('labelsToggle').addEventListener('change',e=>{labelsVisible=e.target.checked;renderMarkers();});
   document.getElementById('homeBtn').onclick=()=>showPlace('world');document.getElementById('resetBtn').onclick=()=>showPlace('world');
   document.getElementById('plane').addEventListener('change',e=>addTiles(Number(e.target.value)));
-  document.getElementById('gridToggle').addEventListener('change',e=>{if(e.target.checked){if(!gridLayer){const lines=[];for(let x=0;x<=51;x+=1)lines.push(L.polyline([[0,x],[177,x]],{color:'#d6c18d',weight:.5,opacity:.18,interactive:false}));for(let y=0;y<=177;y+=1)lines.push(L.polyline([[y,0],[y,51]],{color:'#d6c18d',weight:.5,opacity:.18,interactive:false}));gridLayer=L.layerGroup(lines);}gridLayer.addTo(map);}else if(gridLayer)map.removeLayer(gridLayer);});
+  document.getElementById('gridToggle').addEventListener('change',e=>{if(e.target.checked){if(!gridLayer){const lines=[];for(let x=0;x<=48;x+=1)lines.push(L.polyline([[13,x],[47,x]],{color:'#d6c18d',weight:.5,opacity:.24,interactive:false}));for(let y=13;y<=47;y+=1)lines.push(L.polyline([[y,0],[y,48]],{color:'#d6c18d',weight:.5,opacity:.24,interactive:false}));gridLayer=L.layerGroup(lines);}gridLayer.addTo(map);}else if(gridLayer)map.removeLayer(gridLayer);});
   document.getElementById('coordsToggle').addEventListener('change',e=>{inspect=e.target.checked;document.getElementById('coordbar').style.display=inspect?'block':'none';});
   document.getElementById('inspectBtn').onclick=()=>{inspect=!inspect;document.getElementById('coordsToggle').checked=inspect;document.getElementById('coordbar').style.display=inspect?'block':'none';};
   function inspectTile(x,y,plane=Number(document.getElementById('plane').value)){
