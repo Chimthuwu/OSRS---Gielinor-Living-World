@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gielinor — The Living World</title>
+<meta name="description" content="Explore the geography of Gielinor in an interactive Old School RuneScape world atlas. Browse authentic map tiles, regions and coordinates.">
+<link rel="canonical" href="https://osrs-world.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gielinor — The Living World">
+<meta property="og:title" content="Gielinor — The Living World">
+<meta property="og:description" content="Explore Gielinor in an interactive world atlas, with authentic OSRS map imagery, regions and tile coordinates. Open the atlas: https://osrs-world.pages.dev/ · GitHub: https://github.com/Chimthuwu/OSRS---Gielinor-Living-World">
+<meta property="og:url" content="https://osrs-world.pages.dev/">
+<meta property="og:image" content="https://osrs-world.pages.dev/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Screenshot of Gielinor — The Living World interactive OSRS world atlas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gielinor — The Living World">
+<meta name="twitter:description" content="Explore Gielinor in an interactive OSRS world atlas. GitHub: https://github.com/Chimthuwu/OSRS---Gielinor-Living-World">
+<meta name="twitter:image" content="https://osrs-world.pages.dev/og-preview.png">
 <link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://tiles.collisionlab.world">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
@@ -19,15 +34,18 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
 <aside class="sidebar"><div class="section-label">WORLD NAVIGATION</div><h1 class="world-title">The Known World</h1><div class="subtle">Explore the geography of Gielinor</div>
 <div class="region-list" id="regionList">
 <button class="region active" data-place="world"><span>◎ &nbsp;Entire world</span><span>WORLD</span></button>
-<button class="region" data-place="misthalin"><span>✦ &nbsp;Misthalin</span><span>REGION</span></button>
+<button class="region" data-place="misthalin"><span>✦ &nbsp;Misthalin</span><span>KINGDOM</span></button>
+<button class="region" data-place="asgarnia"><span>♜ &nbsp;Asgarnia</span><span>KINGDOM</span></button>
+<button class="region" data-place="kandarin"><span>♧ &nbsp;Kandarin</span><span>KINGDOM</span></button>
+<button class="region" data-place="morytania"><span>☾ &nbsp;Morytania</span><span>REGION</span></button>
+<button class="region" data-place="fremennik"><span>⚑ &nbsp;Fremennik</span><span>REGION</span></button>
+<button class="region" data-place="desert"><span>◇ &nbsp;Kharidian Desert</span><span>REGION</span></button>
 <button class="region" data-place="lumbridge"><span>⌂ &nbsp;Lumbridge</span><span>SETTLEMENT</span></button>
 <button class="region" data-place="varrock"><span>♜ &nbsp;Varrock</span><span>CAPITAL</span></button>
-<button class="region" data-place="draynor"><span>♧ &nbsp;Draynor Village</span><span>SETTLEMENT</span></button>
-<button class="region" data-place="edgeville"><span>⚑ &nbsp;Edgeville</span><span>SETTLEMENT</span></button>
-<button class="region" data-place="falador"><span>✧ &nbsp;Falador</span><span>ASGARNIA</span></button>
+<button class="region" data-place="falador"><span>✧ &nbsp;Falador</span><span>CITY</span></button>
 </div>
-<div class="control-block"><div class="section-label">MAP CONFIGURATION</div><div class="control-row"><label for="plane">World plane</label></div><select class="select" id="plane"><option value="0">Surface · Plane 0</option><option value="1">Upper level · Plane 1</option><option value="2">Upper level · Plane 2</option><option value="3">Upper level · Plane 3</option></select><div class="control-row"><label for="gridToggle">Map-square grid</label><input class="switch" id="gridToggle" type="checkbox"></div><div class="control-row"><label for="coordsToggle">Coordinate inspector</label><input class="switch" id="coordsToggle" type="checkbox" checked></div></div>
-<div class="control-block"><div class="section-label">WORLD DATA LAYERS</div><div class="control-row"><span>Quest locations</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Transportation network</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Resources & skilling</span><span style="color:#7e8c81">PENDING DATA</span></div><div class="control-row"><span>Dungeon connections</span><span style="color:#7e8c81">PENDING DATA</span></div></div>
+<div class="control-block"><div class="section-label">MAP CONFIGURATION</div><div class="control-row"><label for="plane">World plane</label></div><select class="select" id="plane"><option value="0">Surface · Plane 0</option><option value="1">Upper level · Plane 1</option><option value="2">Upper level · Plane 2</option><option value="3">Upper level · Plane 3</option></select><div class="control-row"><label for="coordsToggle">Coordinate inspector</label><input class="switch" id="coordsToggle" type="checkbox" checked></div></div>
+<div class="control-block"><div class="section-label">ATLAS OVERLAYS</div><div class="control-row"><label for="placesToggle">Named locations</label><input class="switch" id="placesToggle" type="checkbox" checked></div><div class="control-row"><label for="labelsToggle">Location labels</label><input class="switch" id="labelsToggle" type="checkbox"></div><div class="control-row"><label for="gridToggle">Map-square grid</label><input class="switch" id="gridToggle" type="checkbox"></div><div class="subtle">Quest, transport and resource overlays will appear when verified datasets are integrated.</div></div>
 <div class="panel-card"><h3>Field notes</h3><p>Authentic cache-derived map tiles with a curated coordinate index. Named pins use published OSRS tile coordinates; unindexed clicks remain raw tile inspections.</p></div>
 </aside>
 <section class="mapwrap"><div id="map" class="map"></div>
@@ -36,16 +54,16 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
 <div class="coordbar" id="coordbar">CURSOR &nbsp; <strong>—</strong> &nbsp; WORLD TILE X / Y</div><div class="north"><span>N</span></div><div class="map-note"><b>AUTHENTIC MAP DATA</b><br>Game-cache-derived tiles · plane-aware · zoomable</div>
 </section>
 <aside class="sidebar rightbar"><div class="section-label">LOCATION INTELLIGENCE</div><div id="locationPanel"><div class="empty">Select a location from the atlas or click the map to inspect its exact tile coordinates.</div></div><div class="control-block"><div class="section-label">WORLD STATUS</div><div class="statgrid"><div class="stat"><b>4</b><small>PLANES</small></div><div class="stat"><b>64×64</b><small>MAP SQUARE</small></div><div class="stat"><b>256px</b><small>NATIVE TILE</small></div><div class="stat"><b>OSRS</b><small>GAME WORLD</small></div></div></div><div class="panel-card"><h3>Next expedition</h3><p>3D terrain, animated water, region metadata and dungeon topology will be added on top of this coordinate-accurate map foundation.</p></div></aside>
-</main><footer class="foot"><span><i class="statusdot"></i><span id="tileStatus">MAP ENGINE INITIALISING</span></span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH JAGEX · <a href="https://oldschool.runescape.wiki/w/World_Map" target="_blank" rel="noreferrer">WORLD MAP REFERENCE ↗</a></span></footer></div>
+</main><footer class="foot"><span><i class="statusdot"></i><span id="tileStatus">MAP ENGINE INITIALISING</span></span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH JAGEX · <a href="https://github.com/Chimthuwu/OSRS---Gielinor-Living-World" target="_blank" rel="noreferrer">GITHUB SOURCE ↗</a> &nbsp;·&nbsp; <a href="https://oldschool.runescape.wiki/w/World_Map" target="_blank" rel="noreferrer">WORLD MAP REFERENCE ↗</a></span></footer></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-(() => {
+(async () => {
   const BASE='https://tiles.collisionlab.world';
   // Immutable published tile version documented by the tile publisher. Replace only after validating a newer manifest.
   const VERSION='2740-07d92fc06f50';
   const STYLE='standard';
-  const WORLD_BOUNDS=L.latLngBounds([0,0],[178,51]);
-  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([89,25.5],3.1);
+  const WORLD_BOUNDS=L.latLngBounds([13,0],[47,48]);
+  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([30,24],3.1);
   map.setMaxBounds(WORLD_BOUNDS.pad(.08));
   let tileLayer,gridLayer=null,inspect=true;
   const status=document.getElementById('tileStatus');
@@ -55,8 +73,10 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
     const tileUrl=(coords)=>{
       // explv-tms-v1 is a compact world matrix, not a 2^z square XYZ matrix.
       // Convert Leaflet's north-origin row into the publisher's south-origin row.
-      const rows=Math.ceil(178/Math.pow(2,8-coords.z));
-      const southRow=rows-coords.y-1;
+      // CRS.Simple has a north-up world Y axis, so Leaflet's tile coords.y is negative.
+      // Convert its negative row directly to the compact TMS south-origin row.
+      // The mainland spans TMS rows 13–46 inside the larger cache-wide tile matrix.
+      const southRow=-coords.y-1;
       return `${BASE}/${STYLE}/${VERSION}/${prefix}${coords.z}/${coords.x}/${southRow}.png`;
     };
     tileLayer=L.tileLayer('',{minZoom:3,maxZoom:8,maxNativeZoom:8,noWrap:true,bounds:WORLD_BOUNDS,keepBuffer:3,updateWhenZooming:false,attribution:'Map imagery © Jagex Ltd. · Tile pipeline: <a href="https://github.com/collisionlab/osrs-tiles" target="_blank" rel="noreferrer">collisionlab/osrs-tiles</a>'});
@@ -68,7 +88,8 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
     document.getElementById('planeHud').textContent=plane===0?'SURFACE / PLANE 0':`PLANE ${plane}`;
   }
   addTiles(0);
-  map.fitBounds([[0,0],[178,51]],{padding:[12,12]});
+  // Wait until the responsive grid has its final dimensions before fitting the atlas.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{map.invalidateSize({pan:false});map.fitBounds(WORLD_BOUNDS,{padding:[16,16],maxZoom:4});}));
   map.on('zoomend',()=>document.getElementById('zoomHud').textContent=`CARTOGRAPHIC VIEW · ZOOM ${map.getZoom().toFixed(2)}`);
   // Coordinate adapter for the pinned explv-tms-v1 tile layout.
   // At zoom 8, tile (c,r) represents map square (15+c,19+r).
@@ -77,50 +98,51 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
   const worldTileToLatLng=({x,y})=>[(y-WORLD_ORIGIN.y)/64,(x-WORLD_ORIGIN.x)/64];
   const latLngToWorldTile=({lat,lng})=>({x:Math.floor(WORLD_ORIGIN.x+lng*64),y:Math.floor(WORLD_ORIGIN.y+lat*64)});
   const mapSquareFor=({x,y})=>({regionX:x>>6,regionY:y>>6,id:((x>>6)<<8)|(y>>6)});
-  const places={
-    ge:{name:'Grand Exchange',kind:'MARKET · VARROCK',x:3164,y:3487,zoom:7.6,desc:'The central trading hub in north-west Varrock.'},
-    varrock:{name:'Varrock',kind:'CITY · MISTHALIN',x:3212,y:3423,zoom:7.1,desc:'A major city in Misthalin, home to Varrock Square and the Grand Exchange.'},
-    lumbridge:{name:'Lumbridge',kind:'SETTLEMENT · MISTHALIN',x:3222,y:3218,zoom:7.2,desc:'The starting town, with its castle, River Lum and nearby swamp.'},
-    falador:{name:'Falador',kind:'CITY · ASGARNIA',x:2965,y:3380,zoom:7.2,desc:'A major Asgarnian city known for the White Knights and Mining Guild.'},
-    draynor:{name:'Draynor Village',kind:'SETTLEMENT · MISTHALIN',x:3093,y:3244,zoom:7.3,desc:'A village between Falador and Lumbridge, near Draynor Manor.'},
-    al_kharid:{name:'Al Kharid',kind:'CITY · KHALITH',x:3293,y:3174,zoom:7.2,desc:'A desert-gate town east of Lumbridge.'},
-    edgeville:{name:'Edgeville',kind:'SETTLEMENT · MISTHALIN',x:3087,y:3496,zoom:7.3,desc:'A settlement on the southern edge of the Wilderness.'},
-    barbarian_village:{name:'Barbarian Village',kind:'SETTLEMENT · ASGARNIA',x:3082,y:3420,zoom:7.3,desc:'A village between Varrock and Falador.'},
-    port_sarim:{name:'Port Sarim',kind:'PORT · ASGARNIA',x:3045,y:3235,zoom:7.2,desc:'A southern port with routes to nearby islands.'},
-    rimmington:{name:'Rimmington',kind:'SETTLEMENT · ASGARNIA',x:2957,y:3213,zoom:7.3,desc:'A village south-west of Falador.'},
-    taverley:{name:'Taverley',kind:'SETTLEMENT · ASGARNIA',x:2895,y:3443,zoom:7.2,desc:'A druidic village and gateway to Taverley Dungeon.'},
-    burthorpe:{name:'Burthorpe',kind:'TOWN · ASGARNIA',x:2899,y:3545,zoom:7.2,desc:'A town beneath White Wolf Mountain.'},
-    catherby:{name:'Catherby',kind:'COASTAL TOWN · KANDARIN',x:2810,y:3433,zoom:7.2,desc:'A coastal town known for fishing.'},
-    seers:{name:"Seers' Village",kind:'VILLAGE · KANDARIN',x:2725,y:3479,zoom:7.2,desc:'A village near Camelot and the Seers’ rooftop agility course.'},
-    camelot:{name:'Camelot',kind:'CASTLE · KANDARIN',x:2757,y:3477,zoom:7.2,desc:'King Arthur’s castle in Kandarin.'},
-    east_ardougne:{name:'East Ardougne',kind:'CITY · KANDARIN',x:2662,y:3305,zoom:7.1,desc:'A large Kandarin city with a market and monastery.'},
-    west_ardougne:{name:'West Ardougne',kind:'CITY · KANDARIN',x:2500,y:3290,zoom:7.1,desc:'The plague-struck western half of Ardougne.'},
-    yanille:{name:'Yanille',kind:'TOWN · KANDARIN',x:2605,y:3096,zoom:7.2,desc:'A southern Kandarin town with a Magic Guild.'},
-    rellekka:{name:'Rellekka',kind:'CITY · FREMENNIK',x:2658,y:3677,zoom:7.2,desc:'The main Fremennik town.'},
-    canifis:{name:'Canifis',kind:'TOWN · MORYTANIA',x:3494,y:3488,zoom:7.2,desc:'A Morytanian town of werewolves.'},
-    port_phasmatys:{name:'Port Phasmatys',kind:'PORT · MORYTANIA',x:3685,y:3477,zoom:7.2,desc:'A ghostly port in eastern Morytania.'},
-    nardah:{name:'Nardah',kind:'TOWN · KHARIDIAN DESERT',x:3427,y:2914,zoom:7.2,desc:'A remote desert town.'}
-  };
+  // Loaded from the versioned, provenance-bearing public dataset.
+  let places={};
   const world={name:'Gielinor Surface',kind:'WORLD OVERVIEW',center:[88.5,25.5],zoom:3.1,desc:'The complete surface atlas. Explore the world at its full geographical scale.'};
-  const misthalin={name:'Misthalin',kind:'KINGDOM',x:3200,y:3350,zoom:5.9,desc:'The central kingdom containing Lumbridge, Varrock, Draynor Village and surrounding settlements.'};
+  const regions={
+    misthalin:{name:'Misthalin',kind:'KINGDOM · CENTRAL GIELINOR',x:3200,y:3350,zoom:5.9,desc:'The central kingdom of Gielinor. Explore Lumbridge, Varrock, Draynor Village and the River Lum basin.'},
+    asgarnia:{name:'Asgarnia',kind:'KINGDOM · WESTERN GIELINOR',x:2985,y:3370,zoom:5.45,desc:'The western kingdom containing Falador, Port Sarim, Taverley and the lands around White Wolf Mountain.'},
+    kandarin:{name:'Kandarin',kind:'KINGDOM · WESTERN CONTINENT',x:2700,y:3370,zoom:5.0,desc:'A broad western kingdom containing Seers’ Village, Camelot, Ardougne, Catherby and Yanille.'},
+    morytania:{name:'Morytania',kind:'REGION · EASTERN GIELINOR',x:3590,y:3470,zoom:5.1,desc:'The haunted eastern region beyond the River Salve, including Canifis and Port Phasmatys.'},
+    fremennik:{name:'Fremennik Province',kind:'REGION · NORTHERN GIELINOR',x:2760,y:3650,zoom:5.1,desc:'The northern lands of the Fremennik people, with Rellekka and the surrounding coast.'},
+    desert:{name:'Kharidian Desert',kind:'REGION · SOUTHERN GIELINOR',x:3370,y:2980,zoom:5.0,desc:'The arid southern region, stretching beyond Al Kharid toward Nardah and the desert settlements.'}
+  };
   function focusPoint(p){return p.center||worldTileToLatLng(p);}
   let selected='world';
-  const markers=L.layerGroup().addTo(map);
+  const markers=L.layerGroup().addTo(map); let labelsVisible=false;
   function markerStyle(active=false){return {radius:active?7:5,color:active?'#fff0c7':'#e2c58d',weight:2,fillColor:active?'#d7a94e':'#b58a43',fillOpacity:.95};}
-  function renderMarkers(){markers.clearLayers();Object.entries(places).forEach(([id,p])=>{const m=L.circleMarker(worldTileToLatLng(p),markerStyle(id===selected));m.bindTooltip(p.name,{direction:'top',offset:[0,-5]});m.on('click',()=>showPlace(id));m.addTo(markers);});}
+  function renderMarkers(){
+    markers.clearLayers();
+    const regionFilter={misthalin:'Misthalin',asgarnia:'Asgarnia',kandarin:'Kandarin',morytania:'Morytania',fremennik:'Fremennik',desert:'Kharidian Desert'};
+    const filter=regionFilter[selected];
+    Object.entries(places).forEach(([id,p])=>{
+      if(filter&&p.region!==filter)return;
+      const m=L.circleMarker(worldTileToLatLng(p),markerStyle(id===selected));
+      m.bindTooltip(p.name,{direction:'top',offset:[0,-5],permanent:labelsVisible,className:'place-label'});
+      m.on('click',()=>showPlace(id));m.addTo(markers);
+    });
+  }
   function showPlace(id){
-    const p=id==='world'?world:id==='misthalin'?misthalin:places[id];if(!p)return;
+    const p=id==='world'?world:regions[id]||places[id];if(!p)return;
     selected=id;const center=focusPoint(p);map.flyTo(center,p.zoom||7.1,{duration:1.0});
     document.getElementById('crumbRegion').textContent=p.name.toUpperCase();
     document.querySelectorAll('.region').forEach(b=>b.classList.toggle('active',b.dataset.place===id));
-    if(p.x!==undefined){const sq=mapSquareFor(p);document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="statgrid"><div class="stat"><b>${p.x}</b><small>WORLD X</small></div><div class="stat"><b>${p.y}</b><small>WORLD Y</small></div><div class="stat"><b>${sq.regionX}, ${sq.regionY}</b><small>MAP SQUARE</small></div><div class="stat"><b>${sq.id}</b><small>REGION ID</small></div></div><div class="subtle">Published location coordinate. Exact tile position; building footprints and nearby objects are not yet indexed.</div><button class="action" id="copyCoord">Copy tile coordinates</button>`;document.getElementById('copyCoord').onclick=()=>navigator.clipboard?.writeText(`${p.x}, ${p.y}, 0`);}
+    if(regions[id]){
+      const memberCount=Object.values(places).filter(place=>place.region===({misthalin:'Misthalin',asgarnia:'Asgarnia',kandarin:'Kandarin',morytania:'Morytania',fremennik:'Fremennik',desert:'Kharidian Desert'})[id]).length;
+      document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="statgrid"><div class="stat"><b>${memberCount}</b><small>INDEXED LOCATIONS</small></div><div class="stat"><b>${p.zoom.toFixed(1)}</b><small>REGION VIEW ZOOM</small></div></div><div class="subtle">Region focus is an atlas navigation aid, not an authoritative boundary polygon. Named settlements are shown from the curated coordinate index.</div><button class="action" id="showAllPlaces">Show all indexed places</button>`;
+      document.getElementById('showAllPlaces').onclick=()=>{selected='world';renderMarkers();document.querySelectorAll('.region').forEach(b=>b.classList.toggle('active',b.dataset.place==='world'));};
+    } else if(p.x!==undefined){const sq=mapSquareFor(p);document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="statgrid"><div class="stat"><b>${p.x}</b><small>WORLD X</small></div><div class="stat"><b>${p.y}</b><small>WORLD Y</small></div><div class="stat"><b>${sq.regionX}, ${sq.regionY}</b><small>MAP SQUARE</small></div><div class="stat"><b>${sq.id}</b><small>REGION ID</small></div></div><div class="subtle">Published location coordinate. Exact tile position; building footprints and nearby objects are not yet indexed.</div><button class="action" id="copyCoord">Copy tile coordinates</button>`;document.getElementById('copyCoord').onclick=()=>navigator.clipboard?.writeText(`${p.x}, ${p.y}, 0`);}
     else document.getElementById('locationPanel').innerHTML=`<div class="location-head"><div class="location-icon">⌖</div><div><div style="font:18px Georgia,serif;color:#e7d3a4">${p.name}</div><div style="font-size:9px;letter-spacing:.12em;color:#94a294">${p.kind}</div></div></div><div class="panel-card"><p>${p.desc}</p></div><div class="subtle">Choose a named location or enter a world tile coordinate to navigate precisely.</div>`;
     renderMarkers();
   }
   document.querySelectorAll('.region').forEach(b=>b.addEventListener('click',()=>showPlace(b.dataset.place)));
+  document.getElementById('placesToggle').addEventListener('change',e=>{if(e.target.checked){if(!map.hasLayer(markers))markers.addTo(map);}else map.removeLayer(markers);});
+  document.getElementById('labelsToggle').addEventListener('change',e=>{labelsVisible=e.target.checked;renderMarkers();});
   document.getElementById('homeBtn').onclick=()=>showPlace('world');document.getElementById('resetBtn').onclick=()=>showPlace('world');
   document.getElementById('plane').addEventListener('change',e=>addTiles(Number(e.target.value)));
-  document.getElementById('gridToggle').addEventListener('change',e=>{if(e.target.checked){if(!gridLayer){const lines=[];for(let x=0;x<=51;x+=1)lines.push(L.polyline([[0,x],[177,x]],{color:'#d6c18d',weight:.5,opacity:.18,interactive:false}));for(let y=0;y<=177;y+=1)lines.push(L.polyline([[y,0],[y,51]],{color:'#d6c18d',weight:.5,opacity:.18,interactive:false}));gridLayer=L.layerGroup(lines);}gridLayer.addTo(map);}else if(gridLayer)map.removeLayer(gridLayer);});
+  document.getElementById('gridToggle').addEventListener('change',e=>{if(e.target.checked){if(!gridLayer){const lines=[];for(let x=0;x<=48;x+=1)lines.push(L.polyline([[13,x],[47,x]],{color:'#d6c18d',weight:.5,opacity:.24,interactive:false}));for(let y=13;y<=47;y+=1)lines.push(L.polyline([[y,0],[y,48]],{color:'#d6c18d',weight:.5,opacity:.24,interactive:false}));gridLayer=L.layerGroup(lines);}gridLayer.addTo(map);}else if(gridLayer)map.removeLayer(gridLayer);});
   document.getElementById('coordsToggle').addEventListener('change',e=>{inspect=e.target.checked;document.getElementById('coordbar').style.display=inspect?'block':'none';});
   document.getElementById('inspectBtn').onclick=()=>{inspect=!inspect;document.getElementById('coordsToggle').checked=inspect;document.getElementById('coordbar').style.display=inspect?'block':'none';};
   function inspectTile(x,y,plane=Number(document.getElementById('plane').value)){
@@ -130,7 +152,7 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
   map.on('click',e=>{const {x,y}=latLngToWorldTile(e.latlng);inspectTile(x,y);});
   const search=document.getElementById('search');search.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=search.value.trim().toLowerCase();const coord=q.match(/^(\d{3,4})\s*[, ]\s*(\d{3,4})(?:\s*[, ]\s*([0-3]))?$/);if(coord){const x=Number(coord[1]),y=Number(coord[2]),plane=Number(coord[3]||0);if(x>=960&&x<=4031&&y>=2048&&y<=4223){document.getElementById('plane').value=String(plane);addTiles(plane);map.flyTo(worldTileToLatLng({x,y}),8,{duration:1});inspectTile(x,y,plane);search.blur();return;}}
     const found=Object.entries(places).find(([id,p])=>p.name.toLowerCase()===q||p.name.toLowerCase().includes(q)||id===q);if(found){showPlace(found[0]);search.blur();}else{document.getElementById('locationPanel').innerHTML=`<div class="empty">No indexed location found for “${search.value.replace(/[<>]/g,'')}”. Try a town name or exact tile pair such as 3222, 3218.</div>`;}});
-  renderMarkers();
+  try { const response=await fetch('./data/locations/settlements.json',{cache:'no-cache'}); if(!response.ok) throw new Error(`Location dataset HTTP ${response.status}`); const dataset=await response.json(); if(dataset.schemaVersion!==1||!Array.isArray(dataset.locations)) throw new Error('Unsupported location dataset schema'); places=Object.fromEntries(dataset.locations.map(p=>[p.id,{...p,kind:`${p.kind.toUpperCase()} · ${p.region.toUpperCase()}`,zoom:7.2,desc:`Indexed ${p.kind} in ${p.region}. Coordinate provenance: ${dataset.confidence}.`}])); renderMarkers(); status.textContent=`${Object.keys(places).length} INDEXED PLACES · ${dataset.source}`; } catch(error) { status.textContent='LOCATION DATA UNAVAILABLE · MAP TILES REMAIN AVAILABLE'; console.error('Could not load location dataset:',error); }
   setTimeout(()=>{if(status.textContent==='MAP ENGINE INITIALISING')status.textContent='WAITING FOR MAP TILES · CHECK NETWORK IF BLANK';},4500);
 })();
 </script></body></html>
