@@ -59,8 +59,8 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
   // Immutable published tile version documented by the tile publisher. Replace only after validating a newer manifest.
   const VERSION='2740-07d92fc06f50';
   const STYLE='standard';
-  const WORLD_BOUNDS=L.latLngBounds([0,0],[34,48]);
-  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([17,24],3.1);
+  const WORLD_BOUNDS=L.latLngBounds([13,0],[47,48]);
+  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([30,24],3.1);
   map.setMaxBounds(WORLD_BOUNDS.pad(.08));
   let tileLayer,gridLayer=null,inspect=true;
   const status=document.getElementById('tileStatus');
@@ -72,7 +72,7 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
       // Convert Leaflet's north-origin row into the publisher's south-origin row.
       // CRS.Simple has a north-up world Y axis, so Leaflet's tile coords.y is negative.
       // Convert its negative row directly to the compact TMS south-origin row.
-      // At zoom 8 the northmost row is -34 => TMS 33; the southmost is -1 => TMS 0.
+      // The mainland spans TMS rows 13–46 inside the larger cache-wide tile matrix.
       const southRow=-coords.y-1;
       return `${BASE}/${STYLE}/${VERSION}/${prefix}${coords.z}/${coords.x}/${southRow}.png`;
     };
@@ -89,9 +89,9 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
   requestAnimationFrame(()=>requestAnimationFrame(()=>{map.invalidateSize({pan:false});map.fitBounds(WORLD_BOUNDS,{padding:[16,16],maxZoom:4});}));
   map.on('zoomend',()=>document.getElementById('zoomHud').textContent=`CARTOGRAPHIC VIEW · ZOOM ${map.getZoom().toFixed(2)}`);
   // Coordinate adapter for the pinned explv-tms-v1 tile layout.
-  // At zoom 8, tile (c,r) represents map square (15+c,32+r).
-  // The corresponding world-tile origin is (960,2048).
-  const WORLD_ORIGIN={x:960,y:2048};
+  // At zoom 8, tile (c,r) represents map square (15+c,19+r).
+  // The corresponding world-tile origin is (960,1216).
+  const WORLD_ORIGIN={x:960,y:1216};
   const worldTileToLatLng=({x,y})=>[(y-WORLD_ORIGIN.y)/64,(x-WORLD_ORIGIN.x)/64];
   const latLngToWorldTile=({lat,lng})=>({x:Math.floor(WORLD_ORIGIN.x+lng*64),y:Math.floor(WORLD_ORIGIN.y+lat*64)});
   const mapSquareFor=({x,y})=>({regionX:x>>6,regionY:y>>6,id:((x>>6)<<8)|(y>>6)});
