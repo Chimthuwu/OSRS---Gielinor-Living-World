@@ -85,7 +85,8 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
     document.getElementById('planeHud').textContent=plane===0?'SURFACE / PLANE 0':`PLANE ${plane}`;
   }
   addTiles(0);
-  map.fitBounds([[0,0],[178,51]],{padding:[12,12]});
+  // Wait until the responsive grid has its final dimensions before fitting the atlas.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{map.invalidateSize({pan:false});map.fitBounds(WORLD_BOUNDS,{padding:[16,16],maxZoom:4});}));
   map.on('zoomend',()=>document.getElementById('zoomHud').textContent=`CARTOGRAPHIC VIEW · ZOOM ${map.getZoom().toFixed(2)}`);
   // Coordinate adapter for the pinned explv-tms-v1 tile layout.
   // At zoom 8, tile (c,r) represents map square (15+c,19+r).
