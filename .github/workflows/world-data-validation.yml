@@ -1,0 +1,19 @@
+name: World data validation
+on:
+  push:
+    branches: [main, feature/world-data-pipeline-release]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gielinor-living-world
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run validate:data
