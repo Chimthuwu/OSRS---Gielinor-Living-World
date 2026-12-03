@@ -37,3 +37,12 @@ export function isInsidePublishedExtent({ x, y }) {
   const e = LAYOUT.worldExtent;
   return x >= e.minX && x <= e.maxX && y >= e.minY && y <= e.maxY;
 }
+
+
+/** Convert Leaflet CRS.Simple's negative tile Y to the compact TMS south-origin row.
+ * CRS.Simple projects north/up to negative pixel Y, so Leaflet tile rows are -1, -2, ...
+ * The published compact matrix counts rows from the south starting at zero.
+ */
+export function leafletTileYToCompactTmsRow(leafletTileY) {
+  return -leafletTileY - 1;
+}
