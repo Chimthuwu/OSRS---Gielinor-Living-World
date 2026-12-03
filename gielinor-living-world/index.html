@@ -44,16 +44,23 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
   // Immutable published tile version documented by the tile publisher. Replace only after validating a newer manifest.
   const VERSION='2740-07d92fc06f50';
   const STYLE='standard';
-  const WORLD_BOUNDS=L.latLngBounds([0,0],[177,51]);
-  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([31.78,35.34],5.5);
+  const WORLD_BOUNDS=L.latLngBounds([0,0],[178,51]);
+  const map=L.map('map',{crs:L.CRS.Simple,minZoom:3,maxZoom:8,zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:.25,zoomDelta:.5,worldCopyJump:false}).setView([89,25.5],3.1);
   map.setMaxBounds(WORLD_BOUNDS.pad(.08));
   let tileLayer,gridLayer=null,inspect=true;
   const status=document.getElementById('tileStatus');
   function addTiles(plane=0){
     if(tileLayer) map.removeLayer(tileLayer);
     const prefix=plane===0?'':`p${plane}/`;
-    const url=`${BASE}/${STYLE}/${VERSION}/${prefix}{z}/{x}/{y}.png`;
-    tileLayer=L.tileLayer(url,{minZoom:3,maxZoom:8,maxNativeZoom:8,tms:true,noWrap:true,bounds:WORLD_BOUNDS,keepBuffer:3,updateWhenZooming:false,attribution:'Map imagery © Jagex Ltd. · Tile pipeline: <a href="https://github.com/collisionlab/osrs-tiles" target="_blank" rel="noreferrer">collisionlab/osrs-tiles</a>'});
+    const tileUrl=(coords)=>{
+      // explv-tms-v1 is a compact world matrix, not a 2^z square XYZ matrix.
+      // Convert Leaflet's north-origin row into the publisher's south-origin row.
+      const rows=Math.ceil(178/Math.pow(2,8-coords.z));
+      const southRow=rows-coords.y-1;
+      return `${BASE}/${STYLE}/${VERSION}/${prefix}${coords.z}/${coords.x}/${southRow}.png`;
+    };
+    tileLayer=L.tileLayer('',{minZoom:3,maxZoom:8,maxNativeZoom:8,noWrap:true,bounds:WORLD_BOUNDS,keepBuffer:3,updateWhenZooming:false,attribution:'Map imagery © Jagex Ltd. · Tile pipeline: <a href="https://github.com/collisionlab/osrs-tiles" target="_blank" rel="noreferrer">collisionlab/osrs-tiles</a>'});
+    tileLayer.getTileUrl=tileUrl;
     let loaded=0,failed=0;
     tileLayer.on('tileload',()=>{loaded++;status.textContent=`MAP TILES LOADED · ${loaded} · CACHE ${VERSION}`;});
     tileLayer.on('tileerror',()=>{failed++;if(loaded===0&&failed>2)status.textContent='TILE SOURCE UNAVAILABLE · CHECK CONNECTION OR VERSION';});
@@ -61,7 +68,7 @@ button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height
     document.getElementById('planeHud').textContent=plane===0?'SURFACE / PLANE 0':`PLANE ${plane}`;
   }
   addTiles(0);
-  map.fitBounds([[0,0],[177,51]],{padding:[12,12]});
+  map.fitBounds([[0,0],[178,51]],{padding:[12,12]});
   map.on('zoomend',()=>document.getElementById('zoomHud').textContent=`CARTOGRAPHIC VIEW · ZOOM ${map.getZoom().toFixed(2)}`);
   // Coordinate adapter for the pinned explv-tms-v1 tile layout.
   // At zoom 8, tile (c,r) represents map square (15+c,19+r).
